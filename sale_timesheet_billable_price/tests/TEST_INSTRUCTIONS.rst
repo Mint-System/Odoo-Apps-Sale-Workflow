@@ -2,7 +2,9 @@
 - Create a sale order with "Senior-Architekt" and "Administration"
 - Open the "Senior-Architekt" task and add 1 hour
 - Duplicate the task and link with "Administration"
-- Add 1 hour as well and return to the sale order
+- Add 1 hour as well
+- Validate both timesheets
+- Return to the sale order
 - Ensure the sale order has 2 hours
 - Create the invoice and ensure both analytic lines are linked
 - Open the timesheet report and group by project

@@ -1,0 +1,1 @@
+Assign customer as owner to deliveries and inventory.
