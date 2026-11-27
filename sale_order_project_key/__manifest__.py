@@ -1,0 +1,17 @@
+{
+    "name": "Sale Order Project Key",
+    "summary": """
+        Link name and analytic account with the assigned project.
+    """,
+    "author": "Mint System GmbH",
+    "website": "https://www.mint-system.ch/",
+    "category": "Sales",
+    "version": "19.0.1.0.0",
+    "license": "AGPL-3",
+    "depends": ["sale_project_link", "sale_project_key"],
+    "data": ["views/sale_order.xml"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+    "images": ["images/screen.png"],
+}

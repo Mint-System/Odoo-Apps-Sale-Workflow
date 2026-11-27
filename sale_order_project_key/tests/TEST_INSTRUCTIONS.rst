@@ -1,0 +1,11 @@
+- Create new billable project "Service" with key "P0001".
+- Create new sale order for "Deco Addict".
+- Assign the created project.
+- Add service product "Implementation"
+- Set "Create on Order" to "Project & Task"
+- Check if project is visible in sale order list view
+- Confirm the sale order
+- Click on project link
+- Ensure now new project has been created
+- Ensure "Deco Addict" is set as customer
+- Create a task in the project
