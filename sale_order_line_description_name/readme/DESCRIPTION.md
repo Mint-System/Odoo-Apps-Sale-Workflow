@@ -1,0 +1,1 @@
+Use product name without default code in sale order line.
