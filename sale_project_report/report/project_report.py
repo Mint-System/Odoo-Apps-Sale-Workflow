@@ -33,9 +33,10 @@ class ProjectReport(models.Model):
         return f"""
             WITH planned AS (
                 SELECT
-                    sol.project_id,
+                    COALESCE(sol.project_id, so.project_id) AS project_id,
                     SUM(sol.product_uom_qty) AS planned_hours
                 FROM sale_order_line sol
+                JOIN sale_order so ON so.id = sol.order_id
                 JOIN product_product pp ON pp.id = sol.product_id
                 JOIN product_template pt ON pt.id = pp.product_tmpl_id
                 JOIN uom_uom uom ON uom.id = sol.product_uom
@@ -44,8 +45,8 @@ class ProjectReport(models.Model):
                     AND uom.id = {self.env.ref('uom.product_uom_hour').id}
                     AND sol.product_uom_qty > 0
                     AND sol.price_unit > 0
-                    AND sol.project_id IS NOT NULL
-                GROUP BY sol.project_id
+                    AND (sol.project_id IS NOT NULL OR so.project_id IS NOT NULL)
+                GROUP BY COALESCE(sol.project_id, so.project_id)
             ),
             allocated AS (
                 SELECT
