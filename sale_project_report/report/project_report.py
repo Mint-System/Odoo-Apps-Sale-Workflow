@@ -30,6 +30,9 @@ class ProjectReport(models.Model):
 
     @property
     def _table_query(self):
+        sale_order_has_active = 'active' in self.env['sale.order']._fields
+        active_clause = "AND so.active = true" if sale_order_has_active else ""
+
         return f"""
             WITH planned AS (
                 SELECT
@@ -46,6 +49,7 @@ class ProjectReport(models.Model):
                     AND sol.product_uom_qty > 0
                     AND sol.price_unit > 0
                     AND (sol.project_id IS NOT NULL OR so.project_id IS NOT NULL)
+                    {active_clause}
                 GROUP BY COALESCE(sol.project_id, so.project_id)
             ),
             allocated AS (
@@ -54,8 +58,10 @@ class ProjectReport(models.Model):
                     SUM(pt.allocated_hours) AS allocated_hours
                 FROM project_task pt
                 JOIN sale_order_line sol ON sol.id = pt.sale_line_id
+                JOIN sale_order so ON so.id = sol.order_id
                 WHERE pt.project_id IS NOT NULL
                     AND sol.price_unit > 0
+                    {active_clause}
                 GROUP BY pt.project_id
             ),
             timesheet AS (
@@ -71,8 +77,10 @@ class ProjectReport(models.Model):
                     ) AS invoiced_hours
                 FROM account_analytic_line aal
                 JOIN sale_order_line sol ON sol.id = aal.so_line
+                JOIN sale_order so ON so.id = sol.order_id
                 WHERE aal.project_id IS NOT NULL
                     AND sol.price_unit > 0
+                    {active_clause}
                 GROUP BY aal.project_id
             )
             SELECT
