@@ -2,16 +2,16 @@
 {
     "name": "Sale Subscription Invoice Draft",
     "summary": """
-        Ensure invoices generated from subscriptions are not posted.
+        Set automatic invoice sending for subscriptions in the sale order.
     """,
     "author": "Mint System GmbH",
     "website": "https://www.mint-system.ch/",
     "category": "Repository",
     "development_status": "Production/Stable",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "license": "OPL-1",
-    "depends": ["sale_subscription"],
-    "data": [],
+    "depends": ["sale_subscription", "sale_management"],
+    "data": ["views/sale_order.xml", "views/sale_order_template.xml"],
     "installable": True,
     "application": False,
     "auto_install": False,
