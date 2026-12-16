@@ -49,6 +49,7 @@ class ProjectReport(models.Model):
                     AND sol.product_uom_qty > 0
                     AND sol.price_unit > 0
                     AND (sol.project_id IS NOT NULL OR so.project_id IS NOT NULL)
+                    AND so.state = 'sale'
                     {active_clause}
                 GROUP BY COALESCE(sol.project_id, so.project_id)
             ),
@@ -61,6 +62,7 @@ class ProjectReport(models.Model):
                 JOIN sale_order so ON so.id = sol.order_id
                 WHERE pt.project_id IS NOT NULL
                     AND sol.price_unit > 0
+                    AND so.state = 'sale'
                     {active_clause}
                 GROUP BY pt.project_id
             ),
@@ -80,6 +82,7 @@ class ProjectReport(models.Model):
                 JOIN sale_order so ON so.id = sol.order_id
                 WHERE aal.project_id IS NOT NULL
                     AND sol.price_unit > 0
+                    AND so.state = 'sale'
                     {active_clause}
                 GROUP BY aal.project_id
             )
