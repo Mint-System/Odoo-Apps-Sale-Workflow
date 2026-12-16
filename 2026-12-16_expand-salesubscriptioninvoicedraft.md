@@ -1,17 +1,17 @@
 ---
-commit_ref:
+commit_ref: 5f13bec3c4389da8655b246b03fb4c0c659bab01
 title: "expand sale_subscription_invoice_draft"
 author: "laurens kooijman <laurenskooijman@gmail.com>"
 session_id: 01a27a32-a21b-7256-9c85-f20262b6d6cf
 action: implement
-state: wip
-date_completed: 2026-12-15
+state: completed
+date_completed: 2026-12-16
 harness: pi
 provider: mistral
 model: deepseek-v4-1-flash-1017
 sandbox: none
-input_tokens: 325378
-output_tokens: 102067
+input_tokens: 490034
+output_tokens: 127449
 ---
 
 # expand sale_subscription_invoice_draft
@@ -76,23 +76,26 @@ Note: `_process_auto_invoice(self, invoice)` takes one argument in Odoo 18, so i
 
 Verified via shell: template with the flag `True` -> order inherits `True` -> invoice is posted; with `False` the invoice stays in draft.
 
+### Payment exception flag
+
+Leaving the invoice in draft left `payment_exception` set on the subscription,
+showing a false "Zahlungsfehler" badge. Upstream sets the flag before calling
+`_process_auto_invoice` and only clears it for a posted invoice, so the early
+return skipped the reset. `_process_auto_invoice` now clears the flag itself
+when it leaves the invoice in draft. This affects every subscription, not only
+the ones using the new flag: the previous version always returned early, so
+flagged contracts were silently skipped by later cron runs, which filter on
+`payment_exception = False`.
+
+Verified via shell through `_handle_automatic_invoices`: with the flag `False`
+the invoice stays draft and the flag ends up `False`; with `True` the invoice is
+posted and the flag ends up `False` after the upstream cleanup.
+
 ## WIP
 
-Status: implementation complete, waiting for the author's UI verification.
-
-Steps 2 (sale order form) and 3 (invoice posting) were verified from the shell.
-Step 1 (template form) was verified by the author and behaves as intended after
-the revert below.
-
-Remaining before closing:
-
-- Author confirms the UI check of step 2 and 3.
-- Set frontmatter `state` to `completed` (or `aborted`) and update`date_completed`.
-- Update the root `CHANGELOG.md` with the change.
-
-Open decision: `sale.order.auto_post_invoice` is `readonly=False`, so it is
-editable per order and only resets when the template changes. Confirm whether it
-should stay editable or be strictly derived from the template.
+Completed. The author confirmed the UI checks and that keeping
+`sale.order.auto_post_invoice` editable rather than strictly derived from the
+template is fine. The changelog entry is added.
 
 Resolved during review:
 
