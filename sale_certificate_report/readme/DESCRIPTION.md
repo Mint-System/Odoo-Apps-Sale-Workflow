@@ -1,0 +1,1 @@
+Generates certificate of quality checks.

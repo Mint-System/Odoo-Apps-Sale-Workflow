@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="sale_quality_report" model="ir.actions.report">
+        <field name="name">Sale Quality Report</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sale_certificate_report.sale_quality</field>
+        <field name="print_report_name">'Quality Certificate - %s' % object.name</field>
+        <field name="binding_model_id" ref="sale.model_sale_order" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="sale_quality">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-foreach="certificates[doc.id]" t-as="cert">
+                    <t t-set="o" t-value="doc" />
+                    <t t-set="lot" t-value="cert['lot']" />
+                    <t t-set="picking" t-value="cert['picking']" />
+                    <t t-call="sale_certificate_report.sale_quality_template" />
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="sale_quality_template">
+        <t t-call="web.external_layout">
+
+            <div class="page vn-cert">
+
+                <style>
+
+                    table.info {
+                        width: 100%;
+                        border-collapse: collapse;
+                        border-spacing: 0;
+                        margin-bottom: 60px;
+                    }
+
+                    table.info td {
+                        padding-top: 0px !important;
+                        padding-bottom: 0px !important;
+                        line-height: 1.2;
+                        vertical-align: top;
+                    }
+
+                    table.data {
+                        width: 100%;
+                        border-collapse: collapse;
+                        border-spacing: 0;
+                        margin-bottom: 60px;
+                    }
+
+                    table.data th,
+                    table.data td {
+                        padding: 3px 5px !important;
+                        text-align: left;
+                        vertical-align: middle;
+                        border: none;
+                        line-height: 1.1;
+
+                    }
+
+                    table.data tr {
+                        border-bottom: 1px solid #000;
+                    }
+
+                    table.data th {
+                        font-weight: bold;
+                    }
+
+
+                </style>
+
+                <h2>Certificate of Analysis</h2>
+                <h3><span t-field="lot.product_id.name"/></h3>
+
+                <table class="info">
+                    <tbody>
+                        <tr>
+                            <td>Item No.:</td>
+                            <td><span t-field="lot.product_id.default_code"/></td>
+                            <td>Your Item No.:</td>
+                            <td/>
+                        </tr>
+                        <tr>
+                            <td>Manufacturer No.:</td>
+                            <td/>
+                            <td>Customer No.:</td>
+                            <td><span t-field="doc.partner_id.commercial_partner_id.ref"/></td>
+                        </tr>
+                        <tr>
+                            <td>Lot No.:</td>
+                            <td><span t-field="lot.name"/></td>
+                            <td>Delivery Note No.:</td>
+                            <td><span t-field="picking.name"/></td>
+                        </tr>
+                        <tr>
+                            <td>Your Reference:</td>
+                            <td><span t-field="doc.client_order_ref"/></td>
+                            <td>Order No.:</td>
+                            <td><span t-field="doc.name"/></td>
+                        </tr>
+                        <tr>
+                            <td/>
+                            <td/>
+                            <td>Date:</td>
+                            <td><span t-out="cert['date']" t-options="{'widget': 'date'}"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table class="data">
+                    <thead>
+                        <tr>
+                            <th>
+                                <span>
+                                    Characteristic<br/>
+                                    Test Method
+                                </span>
+                            </th>
+                            <th>
+                                <span>
+                                    <br/>
+                                    Unit
+                                </span>
+                            </th>
+                            <th>
+                                <span>
+                                    Actual<br/>
+                                    Value
+                                </span>
+                            </th>
+                            <th>
+                                 <span>
+                                    Lower<br/>
+                                    Limit
+                                </span>
+                            </th>
+                            <th>
+                                 <span>
+                                    Upper<br/>
+                                    Limit
+                                </span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="cert['checks']" t-as="check">
+                            <td>
+                                <span t-out="check.title or check.point_id.title"/>
+                                <div t-if="not is_html_empty(check.point_id.note)" t-field="check.point_id.note"/>
+                            </td>
+                            <td><span t-field="check.norm_unit"/></td>
+                            <td><span t-field="check.measure"/></td>
+                            <td><span t-field="check.tolerance_min"/></td>
+                            <td><span t-field="check.tolerance_max"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+
+
+                <table>
+                    <tbody>
+                        <tr>
+                            <p>
+                                We confirm that the order was manufactured and tested in accordance with the specification above.
+                                These tests do not release the customer from the obligation of an incoming inspection.
+                            </p>
+                            <p>
+                                Kind regards
+                            </p>
+                             <p>
+                                <t t-out="doc.company_id.name"/><br/>
+                                This document was generated automatically and is valid without signature.
+                            </p>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+        </t>
+    </template>
+</odoo>
