@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="sale_quality_report" model="ir.actions.report">
         <field name="name">Sale Quality Report</field>
@@ -25,9 +25,7 @@
 
     <template id="sale_quality_template">
         <t t-call="web.external_layout">
-
             <div class="page vn-cert">
-
                 <style>
 
                     table.info {
@@ -73,39 +71,60 @@
                 </style>
 
                 <h2>Certificate of Analysis</h2>
-                <h3><span t-field="lot.product_id.name"/></h3>
+                <h3>
+                    <span t-field="lot.product_id.name" />
+                </h3>
 
                 <table class="info">
                     <tbody>
                         <tr>
                             <td>Item No.:</td>
-                            <td><span t-field="lot.product_id.default_code"/></td>
+                            <td>
+                                <span t-field="lot.product_id.default_code" />
+                            </td>
                             <td>Your Item No.:</td>
-                            <td/>
+                            <td />
                         </tr>
                         <tr>
                             <td>Manufacturer No.:</td>
-                            <td/>
+                            <td />
                             <td>Customer No.:</td>
-                            <td><span t-field="doc.partner_id.commercial_partner_id.ref"/></td>
+                            <td>
+                                <span
+                                    t-field="doc.partner_id.commercial_partner_id.ref"
+                                />
+                            </td>
                         </tr>
                         <tr>
                             <td>Lot No.:</td>
-                            <td><span t-field="lot.name"/></td>
+                            <td>
+                                <span t-field="lot.name" />
+                            </td>
                             <td>Delivery Note No.:</td>
-                            <td><span t-field="picking.name"/></td>
+                            <td>
+                                <span t-field="picking.name" />
+                            </td>
                         </tr>
                         <tr>
                             <td>Your Reference:</td>
-                            <td><span t-field="doc.client_order_ref"/></td>
+                            <td>
+                                <span t-field="doc.client_order_ref" />
+                            </td>
                             <td>Order No.:</td>
-                            <td><span t-field="doc.name"/></td>
+                            <td>
+                                <span t-field="doc.name" />
+                            </td>
                         </tr>
                         <tr>
-                            <td/>
-                            <td/>
+                            <td />
+                            <td />
                             <td>Date:</td>
-                            <td><span t-out="cert['date']" t-options="{'widget': 'date'}"/></td>
+                            <td>
+                                <span
+                                    t-out="cert['date']"
+                                    t-options="{'widget': 'date'}"
+                                />
+                            </td>
                         </tr>
                     </tbody>
                 </table>
@@ -115,31 +134,31 @@
                         <tr>
                             <th>
                                 <span>
-                                    Characteristic<br/>
+                                    Characteristic<br />
                                     Test Method
                                 </span>
                             </th>
                             <th>
                                 <span>
-                                    <br/>
+                                    <br />
                                     Unit
                                 </span>
                             </th>
                             <th>
                                 <span>
-                                    Actual<br/>
+                                    Actual<br />
                                     Value
                                 </span>
                             </th>
                             <th>
-                                 <span>
-                                    Lower<br/>
+                                <span>
+                                    Lower<br />
                                     Limit
                                 </span>
                             </th>
                             <th>
-                                 <span>
-                                    Upper<br/>
+                                <span>
+                                    Upper<br />
                                     Limit
                                 </span>
                             </th>
@@ -148,18 +167,27 @@
                     <tbody>
                         <tr t-foreach="cert['checks']" t-as="check">
                             <td>
-                                <span t-out="check.title or check.point_id.title"/>
-                                <div t-if="not is_html_empty(check.point_id.note)" t-field="check.point_id.note"/>
+                                <span t-out="check.title or check.point_id.title" />
+                                <div
+                                    t-if="not is_html_empty(check.point_id.note)"
+                                    t-field="check.point_id.note"
+                                />
                             </td>
-                            <td><span t-field="check.norm_unit"/></td>
-                            <td><span t-field="check.measure"/></td>
-                            <td><span t-field="check.tolerance_min"/></td>
-                            <td><span t-field="check.tolerance_max"/></td>
+                            <td>
+                                <span t-field="check.norm_unit" />
+                            </td>
+                            <td>
+                                <span t-field="check.measure" />
+                            </td>
+                            <td>
+                                <span t-field="check.tolerance_min" />
+                            </td>
+                            <td>
+                                <span t-field="check.tolerance_max" />
+                            </td>
                         </tr>
                     </tbody>
                 </table>
-
-
 
                 <table>
                     <tbody>
@@ -171,15 +199,13 @@
                             <p>
                                 Kind regards
                             </p>
-                             <p>
-                                <t t-out="doc.company_id.name"/><br/>
+                            <p>
+                                <t t-out="doc.company_id.name" /><br />
                                 This document was generated automatically and is valid without signature.
                             </p>
                         </tr>
-
                     </tbody>
                 </table>
-
             </div>
         </t>
     </template>

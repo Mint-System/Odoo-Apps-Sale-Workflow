@@ -1,0 +1,2 @@
+- Go to Sales > Configuration > Settings.
+- In section Quotation & Orders set Default Sale Contact to "Sale Address of Customer" or "Empty".

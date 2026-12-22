@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 =======================
 Sale Certificate Report
 =======================
@@ -21,7 +17,7 @@ Sale Certificate Report
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-Mint--System%2Ftemplate-lightgray.png?logo=github
-    :target: https://github.com/Mint-System/template/tree/19.0/sale_certificate_report
+    :target: https://github.com/Mint-System/template/tree/20.0/sale_certificate_report
     :alt: Mint-System/template
 
 |badge1| |badge2| |badge3|
@@ -44,7 +40,7 @@ Bug Tracker
 Bugs are tracked on `GitHub Issues <https://github.com/Mint-System/template/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/Mint-System/template/issues/new?body=module:%20sale_certificate_report%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/Mint-System/template/issues/new?body=module:%20sale_certificate_report%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -64,6 +60,6 @@ Contributors
 Maintainers
 -----------
 
-This module is part of the `Mint-System/template <https://github.com/Mint-System/template/tree/19.0/sale_certificate_report>`_ project on GitHub.
+This module is part of the `Mint-System/template <https://github.com/Mint-System/template/tree/20.0/sale_certificate_report>`_ project on GitHub.
 
 You are welcome to contribute.
