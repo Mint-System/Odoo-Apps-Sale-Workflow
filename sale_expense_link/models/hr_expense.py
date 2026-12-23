@@ -1,7 +1,7 @@
 import logging
 
 _logger = logging.getLogger(__name__)
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 
 class HrExpense(models.Model):
@@ -15,7 +15,6 @@ class HrExpense(models.Model):
         for rec in self:
             so_line_ids = rec.mapped("account_move_line_ids.analytic_line_ids.so_line")
             rec.so_line_ids = so_line_ids
-
 
     def action_open_so_lines(self):
         return {

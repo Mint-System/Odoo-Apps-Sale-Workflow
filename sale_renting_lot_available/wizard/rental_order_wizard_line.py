@@ -1,55 +1,35 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-import logging
+from collections import Counter
 
-from odoo import api, models
+from odoo import _, models
+from odoo.exceptions import ValidationError
 
-_logger = logging.getLogger(__name__)
 
+class RentalOrderWizard(models.TransientModel):
+    _inherit = "rental.order.wizard"
 
-class RentalOrderWizardLine(models.TransientModel):
-    _inherit = "rental.order.wizard.line"
-
-    @api.model
-    def _default_wizard_line_vals(self, line, status):
+    def _check_duplicate_lot_ids(self):
         """
-        Override pickeable lots to use stock.rental.slot availability.
+        Raise if a lot is booked on several lines of the wizard.
+
+        A lot is a physical unit, it can only be rented once in a period.
         """
-        res = super()._default_wizard_line_vals(line, status)
-
-        if status == "pickup" and line.product_id.tracking == "serial":
-            # Find lots that are unavailable because another line has booked them
-            # in an overlapping time range.
-            overlapping_booked = self.env["stock.rental.slot"].search(
-                [
-                    ("is_placeholder", "=", False),
-                    ("so_line_id", "!=", line.id),
-                    ("product_id", "=", line.product_id.id),
-                    ("start_date", "<=", line.rental_return_date),
-                    ("return_date", ">=", line.rental_start_date),
-                ]
-            )
-            unavailable_lots = overlapping_booked.mapped("lot_id")
-
-            # All lots that have any slot record (placeholder or booked) for this product
-            all_slots = self.env["stock.rental.slot"].search(
-                [("product_id", "=", line.product_id.id), ("lot_id", "!=", False)]
-            )
-            pickeable_lots = all_slots.mapped("lot_id") - unavailable_lots
-
-            # Exclude lots already picked up or returned on this line
-            # (same guard as the original stock-based implementation)
-            pickeable_lots -= line.pickedup_lot_ids
-            pickeable_lots -= line.returned_lot_ids
-
-            reserved_lots = line.reserved_lot_ids & pickeable_lots
-
-            res.update(
-                {
-                    "qty_delivered": len(reserved_lots),
-                    "pickedup_lot_ids": [(6, 0, reserved_lots.ids)],
-                    "pickeable_lot_ids": [(6, 0, pickeable_lots.ids)],
-                }
+        self.ensure_one()
+        lot_counter = Counter(self.rental_wizard_line_ids.pickedup_lot_ids)
+        duplicate_lot_ids = [lot.id for lot, count in lot_counter.items() if count > 1]
+        if duplicate_lot_ids:
+            raise ValidationError(
+                _(
+                    "The following lots are booked on multiple lines: %s.",
+                    ", ".join(self.env["stock.lot"].browse(duplicate_lot_ids).mapped("display_name")),
+                )
             )
 
-        return res
+    def apply(self):
+        """
+        Check the lots before the wizard lines are applied.
+        """
+        for wizard in self:
+            wizard._check_duplicate_lot_ids()
+        return super().apply()

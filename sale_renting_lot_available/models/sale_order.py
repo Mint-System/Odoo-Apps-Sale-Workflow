@@ -20,6 +20,19 @@ class SaleOrder(models.Model):
         for order in self:
             order.rental_slot_count = len(order.mapped("order_line.rental_slot_ids"))
 
+    def write(self, vals):
+        """
+        Check the rental qty availability of all lines, not only of the written line.
+
+        Several lines of the same product in an overlapping period compete for
+        the same rental slots, so the availability must be checked for the
+        order as a whole.
+        """
+        res = super().write(vals)
+        if "order_line" in vals:
+            self.order_line._check_available_slot_qty()
+        return res
+
     def action_confirm(self):
         """
         Generate rental slots on confirmation.

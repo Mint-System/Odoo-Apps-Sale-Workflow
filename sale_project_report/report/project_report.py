@@ -43,7 +43,7 @@ class ProjectReport(models.Model):
                 JOIN uom_uom uom ON uom.id = sol.product_uom_id
                 WHERE sol.display_type IS NULL
                     AND pt.type = 'service'
-                    AND uom.id = {self.env.ref('uom.product_uom_hour').id}
+                    AND uom.id = {self.env.ref("uom.product_uom_hour").id}
                     AND sol.product_uom_qty > 0
                     AND sol.price_unit > 0
                     AND (sol.project_id IS NOT NULL OR so.project_id IS NOT NULL)

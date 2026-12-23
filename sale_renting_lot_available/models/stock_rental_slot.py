@@ -168,7 +168,7 @@ class StockRentalSlot(models.Model):
         events = []
         for slot in slots:
             # A zero length period still blocks one item
-            end_date = slot.return_date if slot.return_date > slot.start_date else slot.start_date
+            end_date = max(slot.start_date, slot.return_date)
             events.append((slot.start_date, 1))
             events.append((end_date, -1))
         # Sort by date and process ends before starts on the same date

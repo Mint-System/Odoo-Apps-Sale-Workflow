@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="sale_renting_lot_available.RentalAvailability">
+        <span
+            t-if="isLimited"
+            class="o_rental_availability d-inline-flex align-items-center gap-1 cursor-pointer"
+            t-att-class="hasIssue ? 'text-danger fw-bold' : ''"
+            t-on-click.stop="showPopover"
+        >
+            <t t-out="label" />
+            <i class="fa fa-info-circle small text-muted" />
+        </span>
+    </t>
+
+    <t t-name="sale_renting_lot_available.RentalAvailabilityPopover">
+        <div class="p-2 o_rental_availability_popover">
+            <h6>Rental Availability</h6>
+            <p class="mb-1">
+                <strong>Available qty: </strong>
+                <t t-out="available" />
+            </p>
+            <p class="mb-1">
+                <strong>Ordered qty: </strong>
+                <t t-out="data.product_uom_qty" />
+            </p>
+            <p class="mb-0 text-muted">Free rental slots for the line period.</p>
+        </div>
+    </t>
+</templates>

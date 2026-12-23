@@ -22,4 +22,47 @@
             </xpath>
         </field>
     </record>
+
+    <record id="view_order_form_inherit_rental_availability" model="ir.ui.view">
+        <field
+            name="name"
+        >sale_renting_lot_available.view_order_form_inherit_rental_availability</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form" />
+        <field name="arch" type="xml">
+            <!-- The stock availability is meaningless for rentals, the
+                 availability is defined by the rental slots instead. The
+                 field is added as column so the widget can be hidden per line. -->
+            <xpath
+                expr="//field[@name='order_line']//list//field[@name='qty_delivered']"
+                position="after"
+            >
+                <field name="is_rental" column_invisible="True" />
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']//list//field[@name='product_uom_qty']"
+                position="after"
+            >
+                <field
+                    name="available_slot_ids_count"
+                    string="Available"
+                    widget="rental_availability"
+                    optional="show"
+                />
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']//form//div[@name='ordered_qty']//field[@name='product_uom_qty']"
+                position="after"
+            >
+                <field name="is_rental" invisible="True" />
+                <field
+                    name="available_slot_ids_count"
+                    widget="rental_availability"
+                    class="ms-1"
+                    nolabel="1"
+                    invisible="not is_rental"
+                />
+            </xpath>
+        </field>
+    </record>
 </odoo>

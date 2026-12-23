@@ -20,6 +20,12 @@
         "views/stock_lot_views.xml",
         "views/product_product_views.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "sale_renting_lot_available/static/src/js/rental_availability.js",
+            "sale_renting_lot_available/static/src/xml/rental_availability.xml",
+        ],
+    },
     "post_init_hook": "post_init_hook",
     "installable": True,
     "application": False,
